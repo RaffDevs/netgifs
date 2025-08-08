@@ -1,0 +1,47 @@
+﻿@{
+    Layout = "_AccountLayout";
+}
+
+@model LoginInputModel
+
+<div class="flex-1 flex flex-col items-center">
+    <div class="w-5/6 lg:w-3/6 mt-8 sm:mt-16 flex flex-col items-center bg-base-100 rounded-box">
+        <h1 class="text-3xl text-center my-8">Login</h1>
+        <form class="md:w-full" asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            <div class="flex flex-col items-center md:w-lg mx-auto">
+                <fieldset class="fieldset w-full">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" type="email" class="input validator input-neutral input-lg w-full" placeholder="exemplo@mail.com"/>
+                    <span class="text-error" asp-validation-for="Email"></span>
+                </fieldset>
+
+                <fieldset class="fieldset w-full">
+                    <label asp-for="Password"></label>
+                    <div class="join">
+                        <label class="join-item w-full" for="">
+                            <input id="password-input" asp-for="Password" type="password" class="input validator input-neutral input-lg w-full"/>
+                        </label>
+                        <button type="button" id="toggle-password" class="btn btn-neutral join-item input-lg">
+                            <p>Show</p>
+                        </button>
+                    </div>
+                    <span class="text-error" asp-validation-for="Password"></span>
+                </fieldset>
+                <div class="flex justify-center my-8">
+                    <button type="submit" class="btn btn-neutral">Login</button>
+                </div>
+                <div class="flex flex-row items-center justify-end w-full mb-4">
+                    <a asp-controller="Account" asp-action="Register" class="link link-primary no-underline">Register</a>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

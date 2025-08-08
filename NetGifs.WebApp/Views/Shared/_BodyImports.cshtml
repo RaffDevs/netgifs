@@ -1,0 +1,53 @@
+﻿<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+<script>
+    $.fn.swapClass = function (remove, add) {
+        return this.removeClass(remove).addClass(add);
+    }
+
+    function showAspToast() {
+        const toast = $("#asp-toast");
+        const message = toast.find(".toast-body").text().trim();
+        toast
+            .show()
+            .animate({top: "30px"}, 400)
+            .delay(4000)
+            .fadeOut(400);
+        
+        
+    }
+    
+    function dismissAspToast() {
+        const btnDismiss = $("#asp-toast-dismiss");
+        btnDismiss.on("click", function () {
+            const toast = $("#asp-toast");
+            toast.animate({top: "-100px"}, 400, function () {
+                toast.hide();
+            });
+        });
+    }
+    
+    function togglePassowordListner() {
+        $("#toggle-password").on("click", function () {
+            const passwordInput = $("#password-input");
+            if (passwordInput.val().length > 0) {
+                const isPassoword = passwordInput.attr("type") === "password";
+
+                passwordInput.attr("type", isPassoword ? "text" : "password");
+                $(this).find("p").text(isPassoword ? "Hide" : "Show");
+            }
+        })
+    }
+
+    function registerEventiListener() {
+        togglePassowordListner();
+        dismissAspToast();
+    }
+
+
+    $(document).ready(function () {
+        showAspToast();
+        registerEventiListener();
+    });
+</script>

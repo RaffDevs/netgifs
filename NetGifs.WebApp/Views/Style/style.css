@@ -1,0 +1,11 @@
+@media (max-width: 576px) {
+    .login-card {
+        min-height: 70%;
+    }
+}
+
+.card-gif {
+    width: 100%;
+    height: 250px; /* ou qualquer altura que você queira */
+    object-fit: cover;
+}

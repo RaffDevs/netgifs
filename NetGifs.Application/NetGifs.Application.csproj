@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../NetGifs.Infra/NetGifs.Infra.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Features\Gifs\Commands\" />
+    <Folder Include="Models/Account/ViewModels/" />
+    <Folder Include="Models\Gifs\InputModels\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Cortex.Mediator" Version="1.7.0" />
+  </ItemGroup>
+
+</Project>

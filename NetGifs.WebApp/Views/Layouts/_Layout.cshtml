@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@AppConstants.APPNAME</title>
+    @await Html.PartialAsync("_HeaderImports")
+</head>
+    <body class="flex flex-col min-h-[100dvh]">
+        <header>
+            <div class="navbar bg-base-100 shadow-sm">
+                <div class="flex-1">
+                    <a class="btn btn-ghost text-xl">NetGifs</a>
+                </div>
+                <div class="flex-none">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <ul class="menu menu-horizontal px-1">
+                            <li>
+                                <details>
+                                    <summary>@User.Identity.Name</summary>
+                                    <ul class="bg-base-100 rounded-t-none p-2">
+                                        <li class="text-error">
+                                            <form asp-action="Logout" asp-controller="Account" method="post">
+                                                @Html.AntiForgeryToken()
+                                                <button class="btn btn-link text-error no-underline">Logout</button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </details>
+                            </li>
+                        </ul>
+                    }
+                </div>
+            </div>
+        </header>
+        <main role="main" class="flex-1 bg-base-200">
+            @RenderBody()
+            @await Html.PartialAsync("_AspToast")
+        </main>
+        @await Html.PartialAsync("_BodyImports")
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+</html>

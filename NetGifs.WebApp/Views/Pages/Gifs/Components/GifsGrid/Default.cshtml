@@ -1,0 +1,11 @@
+@model List<GifViewModel>
+
+@foreach (var gif in Model)
+{
+    <div class="w-46 h-46 lg:w-60 ld:h-60 grounded-xl cursor-pointer mx-auto">
+        <img
+            class="w-full h-full object-cover rounded-xl"
+            src="@gif.Src"
+            alt="Shoes" />
+    </div>
+}
